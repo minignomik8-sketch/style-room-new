@@ -1,4 +1,7 @@
 
+
+/* ОСНОВНЫЕ СТИЛИ */
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -42,6 +45,8 @@ nav a:hover {
     padding: 12px 25px;
     text-decoration: none;
     margin-top: 15px;
+    border: none;
+    cursor: pointer;
 }
 
 #catalog {
@@ -78,22 +83,6 @@ footer {
     padding: 25px;
 }
 
-@media (max-width: 600px) {
-    header {
-        flex-direction: column;
-    }
-
-    nav {
-        display: flex;
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .hero h1 {
-        font-size: 28px;
-    }
-}
-
 .sale {
     text-align: center;
     padding: 30px;
@@ -108,10 +97,96 @@ footer {
 }
 
 @keyframes blink {
-    from {
-        opacity: 0.3;
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+/* ФОРМА ЗВОРОТНОГО ЗВ'ЯЗКУ */
+
+.feedback {
+    width: 90%;
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: white;
+    box-sizing: border-box;
+}
+
+.feedback h2 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.feedback > p {
+    text-align: center;
+}
+
+.feedback form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.feedback label {
+    display: block;
+    font-weight: bold;
+}
+
+.feedback input,
+.feedback select,
+.feedback textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+.feedback textarea {
+    resize: vertical;
+}
+
+.feedback button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+#formStatus {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.message-card {
+    background-color: #f5f5f5;
+    padding: 15px;
+    margin-top: 15px;
+    text-align: left;
+    border-left: 4px solid #222;
+}
+
+/* МОБІЛЬНА ВЕРСІЯ */
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
     }
-    to {
-        opacity: 1;
+
+    nav {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .feedback {
+        padding: 20px;
     }
 }
