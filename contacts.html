@@ -11,7 +11,6 @@
 
     <header>
         <h2>STYLE ROOM</h2>
-
         <nav>
             <a href="index.html">Головна</a>
             <a href="index.html#catalog">Каталог</a>
@@ -26,18 +25,105 @@
 
     <section id="about">
         <h2>Зв'яжися з нами</h2>
-
         <p><b>Назва магазину:</b> STYLE ROOM</p>
         <p><b>Email:</b> style.room@example.com</p>
         <p><b>Instagram:</b> @style_room</p>
         <p><b>Графік роботи:</b> Пн–Пт, 9:00–18:00</p>
-
         <a href="index.html" class="button">Повернутися на головну</a>
+    </section>
+
+    <section class="feedback">
+        <h2>Зворотний зв'язок</h2>
+        <p>Залиште своє повідомлення</p>
+
+        <form id="feedbackForm">
+            <label for="name">Ваше ім'я:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Електронна пошта:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="type">Тип повідомлення:</label>
+            <select id="type" name="type" required>
+                <option value="Коментар">Коментар</option>
+                <option value="Відгук">Відгук</option>
+                <option value="Пропозиція">Пропозиція</option>
+                <option value="Скарга">Скарга</option>
+            </select>
+
+            <label for="message">Текст повідомлення:</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+
+            <button type="submit" class="button">Надіслати</button>
+        </form>
+
+        <p id="formStatus"></p>
+
+        <h2>Повідомлення відвідувачів</h2>
+        <div id="messages"></div>
     </section>
 
     <footer>
         <h3>STYLE ROOM</h3>
     </footer>
+
+    <script>
+        const form = document.getElementById("feedbackForm");
+        const status = document.getElementById("formStatus");
+        const messages = document.getElementById("messages");
+
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const data = new FormData(form);
+            const name = data.get("name");
+            const type = data.get("type");
+            const message = data.get("message");
+
+            status.textContent = "Надсилання...";
+
+            try {
+                const response = await fetch(
+                    "https://formspree.io/f/xpprpywj",
+                    {
+                        method: "POST",
+                        body: data,
+                        headers: {
+                            "Accept": "application/json"
+                        }
+                    }
+                );
+
+                if (response.ok) {
+                    const card = document.createElement("div");
+                    card.className = "message-card";
+
+                    const author = document.createElement("h3");
+                    author.textContent = name;
+
+                    const category = document.createElement("p");
+                    category.textContent = "Тип: " + type;
+
+                    const content = document.createElement("p");
+                    content.textContent = message;
+
+                    card.append(author, category, content);
+                    messages.prepend(card);
+
+                    status.textContent = "Повідомлення успішно надіслано!";
+                    form.reset();
+
+                } else {
+                    status.textContent =
+                        "Помилка HTTP: " + response.status;
+                }
+
+            } catch (error) {
+                status.textContent =
+                    "Помилка з'єднання: " + error.message;
+            }
+        });
+    </script>
 
 </body>
 </html>
